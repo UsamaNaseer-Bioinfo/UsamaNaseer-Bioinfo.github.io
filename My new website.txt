@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Usama Naseer | Computational Biology & Biotechnology</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.12);
+      --border: #334155;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+    header {
+      padding: 64px 0 40px;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 2.4rem; margin-bottom: 8px; }
+    .subtitle { color: var(--accent); font-size: 1.1rem; font-weight: 500; margin-bottom: 12px; }
+    .bio { color: var(--muted); max-width: 720px; margin-bottom: 24px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block;
+      padding: 10px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #0f172a; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    h2 {
+      font-size: 1.5rem;
+      margin-bottom: 24px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    h2::before {
+      content: "";
+      width: 6px;
+      height: 22px;
+      background: var(--accent);
+      border-radius: 3px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+    }
+    .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--text); }
+    .meta { font-size: 0.85rem; color: var(--accent); margin-bottom: 10px; display: block; }
+    .card p { color: var(--muted); font-size: 0.94rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 500;
+    }
+    .cert-list { display: grid; gap: 12px; }
+    .cert-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .cert-item a {
+      color: var(--accent);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .cert-item a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      padding: 36px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 1.9rem; }
+      header { padding-top: 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- HEADER / INTRO -->
+    <header>
+      <h1>Muhammad Usama Naseer</h1>
+      <div class="subtitle">BS Biotechnology | Computational Biology &amp; In Silico Drug Discovery</div>
+      <p class="bio">
+        Undergraduate student at National Skills University, Sector H-8, Islamabad (CGPA: 3.28 / 4.00).
+        Focused on structure-based drug design (SBDD), explicit-solvent molecular dynamics simulations,
+        transcriptomics, and hybrid wet-lab biotechnology.
+      </p>
+      <div class="btn-group">
+        <!-- Apna CV PDF link aur email/LinkedIn yahan lagana -->
+        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#certificates" class="btn btn-outline">Certificates</a>
+        <a href="PASTE_YOUR_CV_DRIVE_LINK_HERE" target="_blank" class="btn btn-outline">Download CV (PDF)</a>
+        <a href="PASTE_YOUR_LINKEDIN_URL_HERE" target="_blank" class="btn btn-outline">LinkedIn</a>
+      </div>
+    </header>
+
+    <!-- RESEARCH PROJECTS & SIMULATIONS -->
+    <section id="projects">
+      <h2>Research Projects &amp; Simulations</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Mutant <em>M. tuberculosis</em> BlaC Inhibition</h3>
+          <span class="meta">Manuscript in Preparation • Target: In Silico Pharmacology</span>
+          <p>
+            Structure-based drug design, ADMET/toxicity screening, and explicit-solvent molecular dynamics
+            (100–200 ns trajectories) with MM-GBSA analysis comparing mutant vs. wild-type beta-lactamase complexes.
+          </p>
+          <div class="tags">
+            <span class="tag">OpenMM</span>
+            <span class="tag">AmberTools</span>
+            <span class="tag">MM-GBSA</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>HBV-Associated HCC Transcriptomics</h3>
+          <span class="meta">Bioinformatics Analysis • NCBI GEO Datasets</span>
+          <p>
+            Integrated GSE101685 and GSE121248 datasets to isolate 208 differentially expressed genes (DEGs),
+            identify top hub genes (including CDK1) via Cytoscape/cytoHubba, and generate high-resolution R plots.
+          </p>
+          <div class="tags">
+            <span class="tag">R / DESeq2</span>
+            <span class="tag">Cytoscape</span>
+            <span class="tag">ggplot2</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Wheat FHB &amp; DON Mycotoxin Mitigation</h3>
+          <span class="meta">Collaborative Research Proposal • MD Lead</span>
+          <p>
+            Multi-phase dry-lab pipeline investigating plant-derived phytochemical inhibitors targeting
+            fungal Tri5 (PDB: 1JFA/1JFG) with virtual screening and molecular dynamics evaluation.
+          </p>
+          <div class="tags">
+            <span class="tag">PyRx</span>
+            <span class="tag">AutoDock Vina</span>
+            <span class="tag">GROMACS</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>DermShield Bio-Gel</h3>
+          <span class="meta">Hybrid Wet-Lab &amp; In Silico Project</span>
+          <p>
+            Formulation and characterization of a bioactive herbal hydrogel combining antimicrobial agar well
+            diffusion, DPPH antioxidant assays, pH testing, and molecular docking validation.
+          </p>
+          <div class="tags">
+            <span class="tag">Microbiology</span>
+            <span class="tag">DPPH Assay</span>
+            <span class="tag">Docking</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Comparative Phytochemical Docking (IRK &amp; AChE)</h3>
+          <span class="meta">In Silico Screening Studies</span>
+          <p>
+            Evaluated natural phytochemical libraries against Insulin Receptor Tyrosine Kinase (PDB: 1IR3) and
+            Human Acetylcholinesterase (PDB: 4EY7) alongside clinical reference controls and toxicity filters.
+          </p>
+          <div class="tags">
+            <span class="tag">SwissADME</span>
+            <span class="tag">ProTox-3.0</span>
+            <span class="tag">Discovery Studio</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <h2>Technical Skills</h2>
+      <div class="grid">
+        <div class="card">
+          <h3>Computational &amp; Structural Biology</h3>
+          <div class="tags">
+            <span class="tag">PyRx (AutoDock Vina)</span>
+            <span class="tag">OpenMM</span>
+            <span class="tag">AmberTools</span>
+            <span class="tag">GROMACS</span>
+            <span class="tag">PyMOL</span>
+            <span class="tag">BIOVIA Discovery Studio</span>
+            <span class="tag">SWISS-MODEL</span>
+            <span class="tag">AlphaFold</span>
+            <span class="tag">SwissADME</span>
+            <span class="tag">ProTox-II / 3.0</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Bioinformatics &amp; Data Visualization</h3>
+          <div class="tags">
+            <span class="tag">R / RStudio</span>
+            <span class="tag">ggplot2</span>
+            <span class="tag">limma / DESeq2</span>
+            <span class="tag">Seurat</span>
+            <span class="tag">Cytoscape</span>
+            <span class="tag">cytoHubba &amp; MCODE</span>
+            <span class="tag">GEO Datasets</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Wet-Lab &amp; Biotechnology</h3>
+          <div class="tags">
+            <span class="tag">Agar Well Diffusion</span>
+            <span class="tag">DPPH Antioxidant Assay</span>
+            <span class="tag">pH &amp; Formulation Testing</span>
+            <span class="tag">Mushroom Cultivation</span>
+            <span class="tag">Microbiology</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CERTIFICATES & CREDENTIALS -->
+    <section id="certificates">
+      <h2>Certificates &amp; Experience</h2>
+      <div class="cert-list">
+        <div class="cert-item">
+          <div>
+            <strong>Research Internship — Plant Genetic Resources Institute (PARC–NARC)</strong><br />
+            <span style="color:var(--muted); font-size:0.88rem;">Islamabad, Pakistan • September 2026</span>
+          </div>
+          <a href="PASTE_NARC_CERT_LINK_HERE" target="_blank">View Credential →</a>
+        </div>
+
+        <div class="cert-item">
+          <div>
+            <strong>Plant Bioinformatics</strong><br />
+            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+          </div>
+          <a href="PASTE_COURSERA_LINK_1" target="_blank">Verify Certificate →</a>
+        </div>
+
+        <div class="cert-item">
+          <div>
+            <strong>Introduction to Systems Biology</strong><br />
+            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+          </div>
+          <a href="PASTE_COURSERA_LINK_2" target="_blank">Verify Certificate →</a>
+        </div>
+
+        <div class="cert-item">
+          <div>
+            <strong>Big Data, Genes, and Medicine</strong><br />
+            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+          </div>
+          <a href="PASTE_COURSERA_LINK_3" target="_blank">Verify Certificate →</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <p>© 2026 Muhammad Usama Naseer • National Skills University, Islamabad</p>
+    </footer>
+  </div>
+</body>
+</html>
