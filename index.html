@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Usama Naseer | Computational Biology & Biotechnology</title>
+  <title>Muhammad Usama Naseer | Computational Biology &amp; Biotechnology</title>
   <style>
     :root {
       --bg: #0f172a;
       --card: #1e293b;
+      --card-alt: #162032;
       --text: #f1f5f9;
       --muted: #94a3b8;
       --accent: #38bdf8;
       --accent-soft: rgba(56, 189, 248, 0.12);
       --border: #334155;
+      --code-bg: #0b1120;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -21,32 +23,32 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .container { max-width: 980px; margin: 0 auto; padding: 24px; }
+    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
     header {
-      padding: 64px 0 40px;
+      padding: 60px 0 38px;
       border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 2.4rem; margin-bottom: 8px; }
-    .subtitle { color: var(--accent); font-size: 1.1rem; font-weight: 500; margin-bottom: 12px; }
-    .bio { color: var(--muted); max-width: 720px; margin-bottom: 24px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 12px; }
+    h1 { font-size: 2.3rem; margin-bottom: 8px; }
+    .subtitle { color: var(--accent); font-size: 1.08rem; font-weight: 500; margin-bottom: 12px; }
+    .bio { color: var(--muted); max-width: 760px; margin-bottom: 24px; }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
     .btn {
       display: inline-block;
-      padding: 10px 20px;
+      padding: 9px 18px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       transition: 0.2s;
     }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-primary:hover { opacity: 0.9; }
     .btn-outline { border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
-    section { padding: 48px 0; border-bottom: 1px solid var(--border); }
+    section { padding: 44px 0; border-bottom: 1px solid var(--border); }
     h2 {
-      font-size: 1.5rem;
-      margin-bottom: 24px;
+      font-size: 1.45rem;
+      margin-bottom: 18px;
       color: var(--text);
       display: flex;
       align-items: center;
@@ -59,29 +61,152 @@
       background: var(--accent);
       border-radius: 3px;
     }
+    .section-note {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
       gap: 20px;
     }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
-      padding: 20px;
+      padding: 22px;
     }
-    .card h3 { font-size: 1.1rem; margin-bottom: 6px; color: var(--text); }
+    .card.featured {
+      grid-column: 1 / -1;
+    }
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; color: var(--text); }
     .meta { font-size: 0.85rem; color: var(--accent); margin-bottom: 10px; display: block; }
     .card p { color: var(--muted); font-size: 0.94rem; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .card ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 0.9rem; }
+    .card ul li { margin-bottom: 4px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
     .tag {
       background: var(--accent-soft);
       color: var(--accent);
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 500;
     }
+    .status-planned {
+      background: rgba(251, 191, 36, 0.14);
+      color: #fbbf24;
+    }
+
+    /* Protected Plot Gallery */
+    .protected-area {
+      user-select: none;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+    }
+    .plot-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--card-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .plot-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
+    }
+    .plot-placeholder {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    .plot-placeholder code {
+      color: var(--accent);
+      background: var(--code-bg);
+      padding: 2px 6px;
+      border-radius: 4px;
+      margin-top: 6px;
+      font-size: 0.8rem;
+    }
+    .img-shield {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      background: transparent;
+    }
+    .watermark {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform: rotate(-22deg);
+      color: rgba(241, 245, 249, 0.22);
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      text-align: center;
+    }
+
+    /* Code Snippets */
+    details.code-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    details.code-card summary {
+      padding: 14px 18px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.96rem;
+      color: var(--text);
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    details.code-card summary::after {
+      content: "+ View Snippet";
+      font-size: 0.82rem;
+      color: var(--accent);
+      font-weight: 500;
+    }
+    details.code-card[open] summary::after {
+      content: "− Hide";
+    }
+    details.code-card pre {
+      background: var(--code-bg);
+      border-top: 1px solid var(--border);
+      padding: 16px;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.82rem;
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+
+    /* Certificates */
     .cert-list { display: grid; gap: 12px; }
     .cert-item {
       background: var(--card);
@@ -105,107 +230,278 @@
       text-align: center;
       padding: 36px 0;
       color: var(--muted);
-      font-size: 0.9rem;
+      font-size: 0.88rem;
     }
     @media (max-width: 600px) {
-      h1 { font-size: 1.9rem; }
-      header { padding-top: 40px; }
+      h1 { font-size: 1.85rem; }
+      header { padding-top: 38px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <!-- HEADER / INTRO -->
+    <!-- HEADER -->
     <header>
       <h1>Muhammad Usama Naseer</h1>
-      <div class="subtitle">BS Biotechnology | Computational Biology &amp; In Silico Drug Discovery</div>
+      <div class="subtitle">BS Biotechnology | Transcriptomics, Structure-Based Drug Design &amp; MD Simulations</div>
       <p class="bio">
         Undergraduate student at National Skills University, Sector H-8, Islamabad (CGPA: 3.28 / 4.00).
-        Focused on structure-based drug design (SBDD), explicit-solvent molecular dynamics simulations,
-        transcriptomics, and hybrid wet-lab biotechnology.
+        Focused on cross-stress transcriptomic analysis (DESeq2/WGCNA), explicit-solvent molecular dynamics (MD)
+        simulations, MM-GBSA free energy profiling, and structural visualization.
       </p>
       <div class="btn-group">
-        <!-- Apna CV PDF link aur email/LinkedIn yahan lagana -->
-        <a href="#projects" class="btn btn-primary">View Projects</a>
+        <a href="#projects" class="btn btn-primary">Projects</a>
+        <a href="#visuals" class="btn btn-outline">Plots &amp; 3D Visuals</a>
+        <a href="#code" class="btn btn-outline">Code &amp; Workflow</a>
         <a href="#certificates" class="btn btn-outline">Certificates</a>
         <a href="PASTE_YOUR_CV_DRIVE_LINK_HERE" target="_blank" class="btn btn-outline">Download CV (PDF)</a>
         <a href="PASTE_YOUR_LINKEDIN_URL_HERE" target="_blank" class="btn btn-outline">LinkedIn</a>
+        <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline">GitHub</a>
       </div>
     </header>
 
-    <!-- RESEARCH PROJECTS & SIMULATIONS -->
+    <!-- CONFIRMED RESEARCH PROJECTS -->
     <section id="projects">
       <h2>Research Projects &amp; Simulations</h2>
       <div class="grid">
         <div class="card">
           <h3>Mutant <em>M. tuberculosis</em> BlaC Inhibition</h3>
-          <span class="meta">Manuscript in Preparation • Target: In Silico Pharmacology</span>
+          <span class="meta">Manuscript in Preparation &bull; PDB: 3IQA (Wild-Type) &amp; 9QI7 (Mutant)</span>
           <p>
-            Structure-based drug design, ADMET/toxicity screening, and explicit-solvent molecular dynamics
-            (100–200 ns trajectories) with MM-GBSA analysis comparing mutant vs. wild-type beta-lactamase complexes.
+            Comparative structure-based drug design evaluating a novel engineered inhibitor
+            (chemical structure kept confidential prior to publication) against the reference inhibitor Avibactam
+            to assess strain-selective binding stability.
           </p>
+          <ul>
+            <li>ADMET &amp; physicochemical/toxicity screening prior to simulation</li>
+            <li>100–200 ns explicit-solvent MD trajectories (OpenMM &amp; AmberTools)</li>
+            <li>MM-GBSA free energy profiling, RMSD/RMSF stability, &amp; PyMOL interaction mapping</li>
+          </ul>
           <div class="tags">
             <span class="tag">OpenMM</span>
             <span class="tag">AmberTools</span>
             <span class="tag">MM-GBSA</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>HBV-Associated HCC Transcriptomics</h3>
-          <span class="meta">Bioinformatics Analysis • NCBI GEO Datasets</span>
-          <p>
-            Integrated GSE101685 and GSE121248 datasets to isolate 208 differentially expressed genes (DEGs),
-            identify top hub genes (including CDK1) via Cytoscape/cytoHubba, and generate high-resolution R plots.
-          </p>
-          <div class="tags">
-            <span class="tag">R / DESeq2</span>
-            <span class="tag">Cytoscape</span>
-            <span class="tag">ggplot2</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Wheat FHB &amp; DON Mycotoxin Mitigation</h3>
-          <span class="meta">Collaborative Research Proposal • MD Lead</span>
-          <p>
-            Multi-phase dry-lab pipeline investigating plant-derived phytochemical inhibitors targeting
-            fungal Tri5 (PDB: 1JFA/1JFG) with virtual screening and molecular dynamics evaluation.
-          </p>
-          <div class="tags">
-            <span class="tag">PyRx</span>
-            <span class="tag">AutoDock Vina</span>
-            <span class="tag">GROMACS</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>DermShield Bio-Gel</h3>
-          <span class="meta">Hybrid Wet-Lab &amp; In Silico Project</span>
-          <p>
-            Formulation and characterization of a bioactive herbal hydrogel combining antimicrobial agar well
-            diffusion, DPPH antioxidant assays, pH testing, and molecular docking validation.
-          </p>
-          <div class="tags">
-            <span class="tag">Microbiology</span>
-            <span class="tag">DPPH Assay</span>
-            <span class="tag">Docking</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Comparative Phytochemical Docking (IRK &amp; AChE)</h3>
-          <span class="meta">In Silico Screening Studies</span>
-          <p>
-            Evaluated natural phytochemical libraries against Insulin Receptor Tyrosine Kinase (PDB: 1IR3) and
-            Human Acetylcholinesterase (PDB: 4EY7) alongside clinical reference controls and toxicity filters.
-          </p>
-          <div class="tags">
+            <span class="tag">PyMOL</span>
             <span class="tag">SwissADME</span>
-            <span class="tag">ProTox-3.0</span>
-            <span class="tag">Discovery Studio</span>
           </div>
         </div>
+
+        <div class="card">
+          <h3>Insulin Receptor Tyrosine Kinase (PDB: 1IR3) — Diabetes Study</h3>
+          <span class="meta">50 ns Molecular Dynamics &amp; Free Energy Evaluation</span>
+          <p>
+            In silico screening and explicit-solvent molecular dynamics evaluation targeting
+            Insulin Receptor Tyrosine Kinase (PDB: 1IR3) to quantify ligand binding stability,
+            flexibility, and energetic favorability.
+          </p>
+          <ul>
+            <li>50 ns explicit-solvent MD production run</li>
+            <li>MM-GBSA binding free energy calculation</li>
+            <li>RMSD, RMSF, Radius of Gyration (R<sub>g</sub>), &amp; ligand–receptor residue distance analysis</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">50 ns MD</span>
+            <span class="tag">MM-GBSA</span>
+            <span class="tag">RMSD / RMSF</span>
+            <span class="tag">R<sub>g</sub> &amp; Distance</span>
+          </div>
+        </div>
+
+        <div class="card featured">
+          <h3><em>Glycine max</em> (Soybean) Drought &amp; Salinity Cross-Stress Transcriptomics</h3>
+          <span class="meta">Phase 1 Completed (In Silico) &bull; Phase 2 &amp; Wet-Lab Validation Planned &bull; Public GEO: GSE57252, GSE98958, GSE133574</span>
+          <p>
+            Two-phase framework designed to resolve direction-concordant cross-stress hub genes in soybean roots
+            rather than relying on single-stress significance overlap alone. Shortlisted candidate gene IDs are kept
+            confidential prior to experimental validation and publication.
+          </p>
+          <ul>
+            <li><strong>Phase 1 (Completed):</strong> DESeq2 analysis of GSE57252 (Williams 82 roots, dehydration &amp; NaCl, 0–12 h, 21 samples) identifying 603 Tier A concordant DEGs (409 downregulated, 194 upregulated) and 374 Tier B time-robust DEGs at 12 h.</li>
+            <li><strong>Network &amp; Validation (Completed):</strong> Signed WGCNA (4 shared-response modules, 240 shared hub genes, top-10 shortlist), cross-checked against GSE98958 (drought) and GSE133574 (salt), plus promoter cis-element scanning, TF-correlation, miRNA-target prediction, QTL colocalization, <em>Arabidopsis</em> orthologs, and GO/KEGG enrichment.</li>
+            <li><strong>Next Stage (Planned / Not Yet Simulated):</strong> Experimental validation via RT-qPCR (gene expression) and targeted HPLC (stress metabolite profiling) prior to initiating Phase 2 (druggability filtering, docking, and triplicate 100 ns GROMACS/CHARMM36m Apo/Holo MD simulations with PCA, DCCM, FEL, and MM-GBSA).</li>
+          </ul>
+          <div class="tags">
+            <span class="tag">DESeq2</span>
+            <span class="tag">WGCNA</span>
+            <span class="tag">GO / KEGG</span>
+            <span class="tag">Cis-Element / TF / miRNA</span>
+            <span class="tag status-planned">RT-qPCR &amp; HPLC Planned</span>
+            <span class="tag status-planned">GROMACS MD Pending</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROTECTED VISUALIZATIONS GALLERY -->
+    <section id="visuals" class="protected-area" oncontextmenu="return false;">
+      <h2>Plots &amp; 3D Visualizations (Preview Only)</h2>
+      <p class="section-note">
+        Images below are low-resolution, watermarked previews only (right-click &amp; drag disabled).
+        No raw trajectories, unpublished gene lists, coordinates, or publication-grade figures are hosted publicly.
+      </p>
+      <div class="grid">
+        <div class="card">
+          <div class="plot-frame">
+            <img src="images/blac_rmsd.png" alt="BlaC MD Stability Plot Preview" draggable="false"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="plot-placeholder">
+              Upload watermarked low-res preview (90–120 DPI):
+              <code>images/blac_rmsd.png</code>
+            </div>
+            <div class="watermark">&copy; Usama Naseer | Preview</div>
+            <div class="img-shield"></div>
+          </div>
+          <h3>BlaC — RMSD / MM-GBSA Preview</h3>
+          <p>Trajectory stability comparison and relative binding free energy summary (WT vs. Mutant).</p>
+        </div>
+
+        <div class="card">
+          <div class="plot-frame">
+            <img src="images/1ir3_md_analysis.png" alt="1IR3 50 ns MD Plot Preview" draggable="false"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="plot-placeholder">
+              Upload watermarked low-res preview (90–120 DPI):
+              <code>images/1ir3_md_analysis.png</code>
+            </div>
+            <div class="watermark">&copy; Usama Naseer | Preview</div>
+            <div class="img-shield"></div>
+          </div>
+          <h3>1IR3 — RMSD, RMSF, R<sub>g</sub> &amp; Distance</h3>
+          <p>50 ns complex dynamics highlighting residue fluctuations and ligand–receptor contact distance.</p>
+        </div>
+
+        <div class="card">
+          <div class="plot-frame">
+            <img src="images/pymol_3d_preview.png" alt="3D Binding Site Visualization Preview" draggable="false"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="plot-placeholder">
+              Upload watermarked PyMOL snapshot (PNG):
+              <code>images/pymol_3d_preview.png</code>
+            </div>
+            <div class="watermark">&copy; Usama Naseer | Preview</div>
+            <div class="img-shield"></div>
+          </div>
+          <h3>3D Binding-Site Visualization (PyMOL)</h3>
+          <p>Static snapshot showing hydrogen bonds, hydrophobic contacts, and catalytic pocket orientation.</p>
+        </div>
+
+        <div class="card">
+          <div class="plot-frame">
+            <img src="images/soybean_deg_wgcna.png" alt="Soybean Cross-Stress Transcriptomics Preview" draggable="false"
+                 onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
+            <div class="plot-placeholder">
+              Upload sanitized watermarked plot (hide unpublished gene IDs):
+              <code>images/soybean_deg_wgcna.png</code>
+            </div>
+            <div class="watermark">&copy; Usama Naseer | Preview</div>
+            <div class="img-shield"></div>
+          </div>
+          <h3>Soybean Cross-Stress — WGCNA / DEG Preview</h3>
+          <p>Direction-concordant stress-response modules and enrichment overview (gene identifiers redacted).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROOF-OF-WORK CODE SNIPPETS -->
+    <section id="code">
+      <h2>Workflow &amp; Code Snippets</h2>
+      <p class="section-note">
+        Sanitized, reusable excerpts demonstrating hands-on simulation setup, post-processing, transcriptomic filtering,
+        and plotting workflows (with no confidential coordinates, ligand names, or unpublished gene IDs).
+      </p>
+
+      <details class="code-card">
+        <summary>1. OpenMM Auto-Resume MD Stride (CUDA Mixed Precision)</summary>
+<pre><code># Build system from Amber topology and resume safely in 10 ns strides
+prmtop = AmberPrmtopFile(PRMTOP_FILE)
+system = prmtop.createSystem(
+    nonbondedMethod=app.PME,
+    nonbondedCutoff=1.0 * unit.nanometer,
+    constraints=app.HBonds,
+    rigidWater=True
+)
+barostat = mm.MonteCarloBarostat(1.0 * unit.bar, 300.0 * unit.kelvin, 25)
+barostat.setRandomNumberSeed(BASE_BARO_SEED + next_stride)
+system.addForce(barostat)
+
+integrator = mm.LangevinMiddleIntegrator(300.0 * unit.kelvin, 1.0 / unit.picosecond, 2.0 * unit.femtoseconds)
+integrator.setRandomNumberSeed(BASE_INT_SEED + next_stride)
+
+platform = Platform.getPlatformByName('CUDA')
+simulation = Simulation(prmtop.topology, system, integrator, platform, {'Precision': 'mixed'})
+simulation.loadState(input_rst)
+
+# Accurate ETA across resumed strides
+target_step = simulation.currentStep + STEPS_PER_STRIDE
+simulation.reporters.append(StateDataReporter(
+    local_log, 5000, step=True, time=True, potentialEnergy=True,
+    temperature=True, volume=True, speed=True, remainingTime=True, totalSteps=target_step
+))
+simulation.step(STEPS_PER_STRIDE)
+simulation.saveState(drive_rst)</code></pre>
+      </details>
+
+      <details class="code-card">
+        <summary>2. AmberTools Trajectory Analysis (RMSD, RMSF, R<sub>g</sub>, Distance &amp; MM-GBSA)</summary>
+<pre><code># cpptraj post-processing template
+parm SYS_gaff2.prmtop
+trajin prod_combined.dcd
+autoimage
+rms ToFirst @CA,C,N first out rmsd_backbone.dat
+atomicfluct out rmsf_per_residue.dat @CA byres
+radgyr out radius_of_gyration.dat @CA,C,N
+distance lig_rec :LIG :RES out ligand_receptor_distance.dat
+run
+
+# MMPBSA.py input block (GBSA, igb=2, saltcon=0.15 M)
+&amp;general
+  endframe=500, interval=5, verbose=2,
+/
+&amp;gb
+  igb=2, saltcon=0.150,
+/</code></pre>
+      </details>
+
+      <details class="code-card">
+        <summary>3. R (DESeq2) Direction-Concordant Cross-Stress Filtering Template</summary>
+<pre><code>library(DESeq2)
+
+# Run DESeq2 across drought and salinity contrasts vs. control
+dds &lt;- DESeqDataSetFromMatrix(countData = counts_mat, colData = meta, design = ~ condition)
+dds &lt;- DESeq(dds)
+
+res_drought &lt;- as.data.frame(results(dds, contrast = c("condition", "Drought_12h", "Control_0h")))
+res_salt    &lt;- as.data.frame(results(dds, contrast = c("condition", "NaCl_12h", "Control_0h")))
+
+# Retain only significant DEGs changing in the SAME direction
+shared_up &lt;- rownames(res_drought)[
+  res_drought$padj &lt; 0.05 &amp; res_drought$log2FoldChange &gt; 1 &amp;
+  res_salt$padj &lt; 0.05    &amp; res_salt$log2FoldChange &gt; 1
+]
+shared_down &lt;- rownames(res_drought)[
+  res_drought$padj &lt; 0.05 &amp; res_drought$log2FoldChange &lt; -1 &amp;
+  res_salt$padj &lt; 0.05    &amp; res_salt$log2FoldChange &lt; -1
+]</code></pre>
+      </details>
+
+      <details class="code-card">
+        <summary>4. R (ggplot2) Publication-Ready Figure Template</summary>
+<pre><code>library(ggplot2)
+
+ggplot(df, aes(x = Time_ns, y = RMSD_A, color = System)) +
+  geom_line(linewidth = 0.7, alpha = 0.9) +
+  labs(
+    title = "Backbone RMSD Stability Over Production Trajectory",
+    x = "Simulation Time (ns)",
+    y = expression("RMSD ("*ring(A)*")"),
+    color = "Complex"
+  ) +
+  theme_minimal(base_size = 12) +
+  theme(legend.position = "top", panel.grid.minor = element_blank())</code></pre>
+      </details>
+
+      <div class="btn-group" style="margin-top: 16px;">
+        <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline">Browse GitHub Repositories &rarr;</a>
       </div>
     </section>
 
@@ -216,9 +512,10 @@
         <div class="card">
           <h3>Computational &amp; Structural Biology</h3>
           <div class="tags">
-            <span class="tag">PyRx (AutoDock Vina)</span>
             <span class="tag">OpenMM</span>
-            <span class="tag">AmberTools</span>
+            <span class="tag">AmberTools / cpptraj</span>
+            <span class="tag">MM-GBSA</span>
+            <span class="tag">PyRx (AutoDock Vina)</span>
             <span class="tag">GROMACS</span>
             <span class="tag">PyMOL</span>
             <span class="tag">BIOVIA Discovery Studio</span>
@@ -230,26 +527,18 @@
         </div>
 
         <div class="card">
-          <h3>Bioinformatics &amp; Data Visualization</h3>
+          <h3>Transcriptomics &amp; Workflow Tools</h3>
           <div class="tags">
             <span class="tag">R / RStudio</span>
+            <span class="tag">DESeq2</span>
+            <span class="tag">WGCNA</span>
+            <span class="tag">GO / KEGG Enrichment</span>
+            <span class="tag">Cis-Element &amp; TF/miRNA Analysis</span>
             <span class="tag">ggplot2</span>
-            <span class="tag">limma / DESeq2</span>
-            <span class="tag">Seurat</span>
-            <span class="tag">Cytoscape</span>
-            <span class="tag">cytoHubba &amp; MCODE</span>
-            <span class="tag">GEO Datasets</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Wet-Lab &amp; Biotechnology</h3>
-          <div class="tags">
-            <span class="tag">Agar Well Diffusion</span>
-            <span class="tag">DPPH Antioxidant Assay</span>
-            <span class="tag">pH &amp; Formulation Testing</span>
-            <span class="tag">Mushroom Cultivation</span>
-            <span class="tag">Microbiology</span>
+            <span class="tag">MDAnalysis</span>
+            <span class="tag">ParmEd / RDKit</span>
+            <span class="tag">Google Colab (GPU Checkpointing)</span>
+            <span class="tag">GitHub Pages</span>
           </div>
         </div>
       </div>
@@ -262,9 +551,9 @@
         <div class="cert-item">
           <div>
             <strong>Research Internship — Plant Genetic Resources Institute (PARC–NARC)</strong><br />
-            <span style="color:var(--muted); font-size:0.88rem;">Islamabad, Pakistan • September 2026</span>
+            <span style="color:var(--muted); font-size:0.88rem;">Islamabad, Pakistan &bull; September 2026</span>
           </div>
-          <a href="PASTE_NARC_CERT_LINK_HERE" target="_blank">View Credential →</a>
+          <a href="PASTE_NARC_CERT_LINK_HERE" target="_blank">View Credential &rarr;</a>
         </div>
 
         <div class="cert-item">
@@ -272,7 +561,7 @@
             <strong>Plant Bioinformatics</strong><br />
             <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
           </div>
-          <a href="PASTE_COURSERA_LINK_1" target="_blank">Verify Certificate →</a>
+          <a href="PASTE_COURSERA_LINK_1" target="_blank">Verify Certificate &rarr;</a>
         </div>
 
         <div class="cert-item">
@@ -280,7 +569,7 @@
             <strong>Introduction to Systems Biology</strong><br />
             <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
           </div>
-          <a href="PASTE_COURSERA_LINK_2" target="_blank">Verify Certificate →</a>
+          <a href="PASTE_COURSERA_LINK_2" target="_blank">Verify Certificate &rarr;</a>
         </div>
 
         <div class="cert-item">
@@ -288,14 +577,20 @@
             <strong>Big Data, Genes, and Medicine</strong><br />
             <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
           </div>
-          <a href="PASTE_COURSERA_LINK_3" target="_blank">Verify Certificate →</a>
+          <a href="PASTE_COURSERA_LINK_3" target="_blank">Verify Certificate &rarr;</a>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>© 2026 Muhammad Usama Naseer • National Skills University, Islamabad</p>
+      <p>&copy; 2026 Muhammad Usama Naseer &bull; National Skills University, Islamabad</p>
     </footer>
   </div>
+
+  <script>
+    document.querySelectorAll('.protected-area img').forEach(function (img) {
+      img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    });
+  </script>
 </body>
 </html>
