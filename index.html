@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Usama Naseer | Computational Biology &amp; Biotechnology</title>
+  <title>Muhammad Usama Naseer | Computational Biologist &amp; Biotechnology</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -15,6 +15,8 @@
       --accent-soft: rgba(56, 189, 248, 0.12);
       --border: #334155;
       --code-bg: #0b1120;
+      --success: #22c55e;
+      --danger: #ef4444;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -23,28 +25,247 @@
       color: var(--text);
       line-height: 1.6;
     }
-    .container { max-width: 1020px; margin: 0 auto; padding: 24px; }
+    body.edit-mode {
+      padding-top: 64px;
+    }
+    .container { max-width: 1040px; margin: 0 auto; padding: 24px; }
+
+    /* Edit Mode Top Toolbar */
+    #edit-toolbar {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 9999;
+      background: #0b1120;
+      border-bottom: 2px solid var(--accent);
+      padding: 10px 20px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45);
+    }
+    body.edit-mode #edit-toolbar {
+      display: flex;
+    }
+    .toolbar-status {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.88rem;
+      color: var(--text);
+    }
+    .status-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--success);
+      box-shadow: 0 0 8px var(--success);
+      flex-shrink: 0;
+    }
+    .toolbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .tb-btn {
+      border: none;
+      border-radius: 7px;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .tb-btn-save {
+      background: var(--success);
+      color: #052e16;
+    }
+    .tb-btn-save:hover { opacity: 0.9; }
+    .tb-btn-exit {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .tb-btn-exit:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* Edit-Only Helper Controls */
+    .edit-only {
+      display: none !important;
+    }
+    body.edit-mode .edit-only {
+      display: inline-flex !important;
+    }
+    body.edit-mode .edit-only-block {
+      display: flex !important;
+    }
+    .edit-only-block {
+      display: none !important;
+    }
+    body.edit-mode [data-editable] {
+      outline: 1px dashed rgba(56, 189, 248, 0.45);
+      outline-offset: 2px;
+      border-radius: 4px;
+      cursor: text;
+    }
+    body.edit-mode [data-editable]:focus {
+      outline: 2px solid var(--accent);
+      background: rgba(56, 189, 248, 0.08);
+    }
+    .mini-btn {
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      border-radius: 6px;
+      padding: 4px 10px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+    .mini-btn:hover { background: rgba(56, 189, 248, 0.25); }
+    .mini-btn-danger {
+      background: rgba(239, 68, 68, 0.14);
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+    .mini-btn-danger:hover { background: rgba(239, 68, 68, 0.28); }
+    .tag-del {
+      background: none;
+      border: none;
+      color: #fca5a5;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-left: 5px;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .section-header-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .section-header-row h2 {
+      margin-bottom: 0;
+    }
+
+    /* HEADER / HERO WITH PROFILE PHOTO */
     header {
-      padding: 60px 0 38px;
+      padding: 48px 0 38px;
       border-bottom: 1px solid var(--border);
     }
-    h1 { font-size: 2.3rem; margin-bottom: 8px; }
-    .subtitle { color: var(--accent); font-size: 1.08rem; font-weight: 500; margin-bottom: 12px; }
-    .bio { color: var(--muted); max-width: 760px; margin-bottom: 24px; }
-    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; }
+    .hero-wrap {
+      display: flex;
+      align-items: flex-start;
+      gap: 28px;
+    }
+    .profile-box {
+      position: relative;
+      width: 148px;
+      height: 148px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      border: 3px solid var(--accent);
+      background: linear-gradient(135deg, #1e293b, #0b1120);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+    }
+    .profile-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+    }
+    .profile-box[data-has-image="true"] img {
+      display: block;
+    }
+    .profile-box[data-has-image="true"] .profile-initials {
+      display: none;
+    }
+    .profile-initials {
+      font-size: 2.2rem;
+      font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.04em;
+      user-select: none;
+    }
+    .photo-overlay-btn {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.72);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      font-size: 0.8rem;
+      font-weight: 600;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-align: center;
+      padding: 8px;
+      z-index: 5;
+      transition: 0.2s;
+    }
+    .photo-overlay-btn:hover { background: rgba(15, 23, 42, 0.86); }
+    .hero-content { flex: 1; min-width: 0; }
+    .role-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 { font-size: 2.25rem; margin-bottom: 6px; line-height: 1.2; }
+    .subtitle { color: var(--accent); font-size: 1.05rem; font-weight: 500; margin-bottom: 10px; }
+    .degree-line {
+      color: var(--text);
+      font-size: 0.94rem;
+      font-weight: 500;
+      margin-bottom: 12px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .bio { color: var(--muted); max-width: 760px; margin-bottom: 16px; font-size: 0.95rem; }
+    .expertise-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+    }
+    .btn-group { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .link-wrap { display: inline-flex; align-items: center; gap: 4px; }
     .btn {
       display: inline-block;
-      padding: 9px 18px;
+      padding: 9px 17px;
       border-radius: 8px;
       text-decoration: none;
       font-weight: 600;
-      font-size: 0.92rem;
+      font-size: 0.9rem;
       transition: 0.2s;
     }
     .btn-primary { background: var(--accent); color: #0f172a; }
     .btn-primary:hover { opacity: 0.9; }
     .btn-outline { border: 1px solid var(--border); color: var(--text); }
     .btn-outline:hover { border-color: var(--accent); color: var(--accent); }
+
+    /* SECTIONS & CARDS */
     section { padding: 44px 0; border-bottom: 1px solid var(--border); }
     h2 {
       font-size: 1.45rem;
@@ -76,17 +297,27 @@
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 22px;
+      display: flex;
+      flex-direction: column;
     }
     .card.featured {
       grid-column: 1 / -1;
+    }
+    .card-tools {
+      justify-content: flex-end;
+      gap: 6px;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
     }
     .card h3 { font-size: 1.12rem; margin-bottom: 6px; color: var(--text); }
     .meta { font-size: 0.85rem; color: var(--accent); margin-bottom: 10px; display: block; }
     .card p { color: var(--muted); font-size: 0.94rem; }
     .card ul { margin: 10px 0 0 18px; color: var(--muted); font-size: 0.9rem; }
-    .card ul li { margin-bottom: 4px; }
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .card ul li { margin-bottom: 5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; align-items: center; }
     .tag {
+      display: inline-flex;
+      align-items: center;
       background: var(--accent-soft);
       color: var(--accent);
       padding: 4px 10px;
@@ -99,11 +330,63 @@
       color: #fbbf24;
     }
 
+    /* Project Media Frame (hidden for visitors if no image uploaded yet) */
+    .project-media {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: var(--card-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      margin-bottom: 14px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .project-media[data-has-image="true"] {
+      display: flex;
+      border-style: solid;
+    }
+    body.edit-mode .project-media {
+      display: flex;
+    }
+    .project-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      cursor: zoom-in;
+    }
+    .project-media[data-has-image="true"] img {
+      display: block;
+    }
+    .project-media[data-has-image="true"] .media-empty-label {
+      display: none;
+    }
+    .media-empty-label {
+      color: var(--muted);
+      font-size: 0.83rem;
+      text-align: center;
+      padding: 12px;
+    }
+    .media-edit-bar {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      z-index: 6;
+      gap: 6px;
+    }
+
     /* Protected Plot Gallery */
     .protected-area {
       user-select: none;
       -webkit-user-select: none;
       -moz-user-select: none;
+    }
+    body.edit-mode .protected-area {
+      user-select: text;
+      -webkit-user-select: text;
     }
     .plot-frame {
       position: relative;
@@ -149,6 +432,9 @@
       inset: 0;
       z-index: 3;
       background: transparent;
+    }
+    body.edit-mode .img-shield {
+      pointer-events: none;
     }
     .watermark {
       position: absolute;
@@ -206,141 +492,373 @@
       color: #e2e8f0;
     }
 
-    /* Certificates */
-    .cert-list { display: grid; gap: 12px; }
-    .cert-item {
+    /* Certificates Grid with Picture Previews */
+    .cert-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 18px;
+    }
+    .cert-card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px 20px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .cert-thumb {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      background: var(--card-alt);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .cert-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: none;
+      cursor: zoom-in;
+    }
+    .cert-thumb[data-has-image="true"] img {
+      display: block;
+    }
+    .cert-thumb[data-has-image="true"] .cert-placeholder {
+      display: none;
+    }
+    .cert-placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.84rem;
+      padding: 14px;
+    }
+    .cert-placeholder span {
+      display: block;
+      font-size: 1.6rem;
+      margin-bottom: 4px;
+      opacity: 0.7;
+    }
+    .cert-body {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 6px;
+    }
+    .cert-body strong {
+      font-size: 0.98rem;
+      color: var(--text);
+    }
+    .cert-issuer {
+      color: var(--muted);
+      font-size: 0.86rem;
+    }
+    .cert-footer {
+      margin-top: auto;
+      padding-top: 10px;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
-      gap: 10px;
+      gap: 8px;
     }
-    .cert-item a {
+    .cert-footer a {
       color: var(--accent);
       text-decoration: none;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       font-weight: 600;
     }
-    .cert-item a:hover { text-decoration: underline; }
+    .cert-footer a:hover { text-decoration: underline; }
+
+    /* Lightbox Modal for Viewing Uploaded Certificates / Project Images */
+    #lightbox {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      background: rgba(2, 6, 23, 0.9);
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    #lightbox.open {
+      display: flex;
+    }
+    #lightbox img {
+      max-width: 92vw;
+      max-height: 86vh;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+    #lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 24px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
     footer {
       text-align: center;
       padding: 36px 0;
       color: var(--muted);
       font-size: 0.88rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
     }
-    @media (max-width: 600px) {
+    .owner-toggle {
+      background: transparent;
+      color: #64748b;
+      border: 1px solid rgba(100, 116, 139, 0.3);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.76rem;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .owner-toggle:hover {
+      color: var(--accent);
+      border-color: var(--accent);
+    }
+
+    @media (max-width: 680px) {
+      .hero-wrap { flex-direction: column; align-items: flex-start; gap: 18px; }
+      .profile-box { width: 118px; height: 118px; }
       h1 { font-size: 1.85rem; }
-      header { padding-top: 38px; }
+      header { padding-top: 32px; }
     }
   </style>
 </head>
 <body>
+
+  <!-- HIDDEN SHARED IMAGE PICKER -->
+  <input type="file" id="global-image-picker" accept="image/*" style="display:none" />
+
+  <!-- EDIT MODE FLOATING TOOLBAR -->
+  <div id="edit-toolbar">
+    <div class="toolbar-status">
+      <span class="status-dot"></span>
+      <span><strong>Edit Mode Active</strong> — Click any text to edit, use 📷 buttons for photos &amp; ➕ to add items.</span>
+    </div>
+    <div class="toolbar-actions">
+      <button type="button" class="tb-btn tb-btn-save" id="btn-download-html">💾 Download Updated index.html</button>
+      <button type="button" class="tb-btn tb-btn-exit" id="btn-exit-edit">👁️ Preview / Exit</button>
+    </div>
+  </div>
+
+  <!-- IMAGE LIGHTBOX -->
+  <div id="lightbox" onclick="closeLightbox(event)">
+    <button type="button" id="lightbox-close" onclick="closeLightbox()">✕ Close</button>
+    <img id="lightbox-img" src="" alt="Preview" />
+  </div>
+
   <div class="container">
     <!-- HEADER -->
     <header>
-      <h1>Muhammad Usama Naseer</h1>
-      <div class="subtitle">BS Biotechnology | Transcriptomics, Structure-Based Drug Design &amp; MD Simulations</div>
-      <p class="bio">
-        Undergraduate student at National Skills University, Sector H-8, Islamabad (CGPA: 3.28 / 4.00).
-        Focused on cross-stress transcriptomic analysis (DESeq2/WGCNA), explicit-solvent molecular dynamics (MD)
-        simulations, MM-GBSA free energy profiling, and structural visualization.
-      </p>
-      <div class="btn-group">
-        <a href="#projects" class="btn btn-primary">Projects</a>
-        <a href="#visuals" class="btn btn-outline">Plots &amp; 3D Visuals</a>
-        <a href="#code" class="btn btn-outline">Code &amp; Workflow</a>
-        <a href="#certificates" class="btn btn-outline">Certificates</a>
-        <a href="PASTE_YOUR_CV_DRIVE_LINK_HERE" target="_blank" class="btn btn-outline">Download CV (PDF)</a>
-        <a href="PASTE_YOUR_LINKEDIN_URL_HERE" target="_blank" class="btn btn-outline">LinkedIn</a>
-        <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline">GitHub</a>
+      <div class="hero-wrap">
+        <div class="profile-box" id="profile-box" data-has-image="false">
+          <img id="profile-img" src="" alt="Muhammad Usama Naseer" />
+          <div class="profile-initials">MUN</div>
+          <button type="button" class="photo-overlay-btn edit-only" onclick="pickImageForTarget('profile-box', 'profile-img', 500, 0.85)">
+            <span>📷</span>
+            <span>Change Photo</span>
+          </button>
+        </div>
+
+        <div class="hero-content">
+          <div class="role-badge" data-editable>Computational Biologist &amp; Biotechnologist</div>
+          <h1 data-editable>Muhammad Usama Naseer</h1>
+          <div class="subtitle" data-editable>Structure-Based Drug Design &bull; Molecular Dynamics Simulations &bull; Transcriptomics</div>
+          <div class="degree-line" data-editable>
+            🎓 BS Biotechnology — National Skills University, Sector H-8, Islamabad (CGPA: 3.28 / 4.00)
+          </div>
+          <p class="bio" data-editable>
+            Computational biology researcher specializing in explicit-solvent molecular dynamics (MD) simulations,
+            MM-GBSA free energy profiling, virtual screening, and cross-stress RNA-Seq transcriptomic network analysis
+            (DESeq2/WGCNA) with structural 3D visualization.
+          </p>
+
+          <div class="expertise-pills" id="hero-expertise-list">
+            <span class="tag"><span data-editable>Computational Biology</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Molecular Dynamics (OpenMM / GROMACS)</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Structure-Based Drug Design</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Transcriptomics (DESeq2 / WGCNA)</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Expertise</button>
+          </div>
+
+          <div class="btn-group">
+            <a href="#projects" class="btn btn-primary">Projects</a>
+            <a href="#visuals" class="btn btn-outline">Plots &amp; 3D Visuals</a>
+            <a href="#code" class="btn btn-outline">Code &amp; Workflow</a>
+            <a href="#certificates" class="btn btn-outline">Certificates</a>
+            <span class="link-wrap">
+              <a href="PASTE_YOUR_CV_DRIVE_LINK_HERE" target="_blank" class="btn btn-outline" data-editable-link>Download CV (PDF)</a>
+              <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+            </span>
+            <span class="link-wrap">
+              <a href="PASTE_YOUR_LINKEDIN_URL_HERE" target="_blank" class="btn btn-outline" data-editable-link>LinkedIn</a>
+              <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+            </span>
+            <span class="link-wrap">
+              <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline" data-editable-link>GitHub</a>
+              <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+            </span>
+          </div>
+        </div>
       </div>
     </header>
 
-    <!-- CONFIRMED RESEARCH PROJECTS -->
+    <!-- RESEARCH PROJECTS -->
     <section id="projects">
-      <h2>Research Projects &amp; Simulations</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Mutant <em>M. tuberculosis</em> BlaC Inhibition</h3>
-          <span class="meta">Manuscript in Preparation &bull; PDB: 3IQA (Wild-Type) &amp; 9QI7 (Mutant)</span>
-          <p>
+      <div class="section-header-row">
+        <h2 data-editable>Research Projects &amp; Simulations</h2>
+        <button type="button" class="mini-btn edit-only" onclick="addNewProject()">➕ Add New Project</button>
+      </div>
+      <div class="grid" id="projects-grid">
+        <div class="card project-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn" onclick="toggleFeatured(this)">⤢ Full Width</button>
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'project')">🗑 Delete</button>
+          </div>
+          <div class="project-media" data-has-image="false">
+            <img src="" alt="Project Visual" onclick="openLightbox(this)" />
+            <div class="media-empty-label">Optional Project Image / Graphical Abstract (Hidden for visitors until uploaded)</div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.project-media'), 1100, 0.84)">📷 Upload Photo</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.project-media'))">✕</button>
+            </div>
+          </div>
+          <h3 data-editable>Mutant <em>M. tuberculosis</em> BlaC Inhibition</h3>
+          <span class="meta" data-editable>Manuscript in Preparation &bull; PDB: 3IQA (Wild-Type) &amp; 9QI7 (Mutant)</span>
+          <p data-editable>
             Comparative structure-based drug design evaluating a novel engineered inhibitor
             (chemical structure kept confidential prior to publication) against the reference inhibitor Avibactam
             to assess strain-selective binding stability.
           </p>
           <ul>
-            <li>ADMET &amp; physicochemical/toxicity screening prior to simulation</li>
-            <li>100–200 ns explicit-solvent MD trajectories (OpenMM &amp; AmberTools)</li>
-            <li>MM-GBSA free energy profiling, RMSD/RMSF stability, &amp; PyMOL interaction mapping</li>
+            <li data-editable>ADMET &amp; physicochemical/toxicity screening prior to simulation</li>
+            <li data-editable>100–200 ns explicit-solvent MD trajectories (OpenMM &amp; AmberTools)</li>
+            <li data-editable>MM-GBSA free energy profiling, RMSD/RMSF stability, &amp; PyMOL interaction mapping</li>
           </ul>
+          <div style="margin-top:8px;" class="edit-only">
+            <button type="button" class="mini-btn" onclick="addBulletToCard(this)">+ Add Bullet</button>
+          </div>
           <div class="tags">
-            <span class="tag">OpenMM</span>
-            <span class="tag">AmberTools</span>
-            <span class="tag">MM-GBSA</span>
-            <span class="tag">PyMOL</span>
-            <span class="tag">SwissADME</span>
+            <span class="tag"><span data-editable>OpenMM</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>AmberTools</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>MM-GBSA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>PyMOL</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>SwissADME</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Tag</button>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Insulin Receptor Tyrosine Kinase (PDB: 1IR3) — Diabetes Study</h3>
-          <span class="meta">50 ns Molecular Dynamics &amp; Free Energy Evaluation</span>
-          <p>
+        <div class="card project-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn" onclick="toggleFeatured(this)">⤢ Full Width</button>
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'project')">🗑 Delete</button>
+          </div>
+          <div class="project-media" data-has-image="false">
+            <img src="" alt="Project Visual" onclick="openLightbox(this)" />
+            <div class="media-empty-label">Optional Project Image / Graphical Abstract (Hidden for visitors until uploaded)</div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.project-media'), 1100, 0.84)">📷 Upload Photo</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.project-media'))">✕</button>
+            </div>
+          </div>
+          <h3 data-editable>Insulin Receptor Tyrosine Kinase (PDB: 1IR3) — Diabetes Study</h3>
+          <span class="meta" data-editable>50 ns Molecular Dynamics &amp; Free Energy Evaluation</span>
+          <p data-editable>
             In silico screening and explicit-solvent molecular dynamics evaluation targeting
             Insulin Receptor Tyrosine Kinase (PDB: 1IR3) to quantify ligand binding stability,
             flexibility, and energetic favorability.
           </p>
           <ul>
-            <li>50 ns explicit-solvent MD production run</li>
-            <li>MM-GBSA binding free energy calculation</li>
-            <li>RMSD, RMSF, Radius of Gyration (R<sub>g</sub>), &amp; ligand–receptor residue distance analysis</li>
+            <li data-editable>50 ns explicit-solvent MD production run</li>
+            <li data-editable>MM-GBSA binding free energy calculation</li>
+            <li data-editable>RMSD, RMSF, Radius of Gyration (R<sub>g</sub>), &amp; ligand–receptor residue distance analysis</li>
           </ul>
+          <div style="margin-top:8px;" class="edit-only">
+            <button type="button" class="mini-btn" onclick="addBulletToCard(this)">+ Add Bullet</button>
+          </div>
           <div class="tags">
-            <span class="tag">50 ns MD</span>
-            <span class="tag">MM-GBSA</span>
-            <span class="tag">RMSD / RMSF</span>
-            <span class="tag">R<sub>g</sub> &amp; Distance</span>
+            <span class="tag"><span data-editable>50 ns MD</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>MM-GBSA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>RMSD / RMSF</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>R<sub>g</sub> &amp; Distance</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Tag</button>
           </div>
         </div>
 
-        <div class="card featured">
-          <h3><em>Glycine max</em> (Soybean) Drought &amp; Salinity Cross-Stress Transcriptomics</h3>
-          <span class="meta">Phase 1 Completed (In Silico) &bull; Phase 2 &amp; Wet-Lab Validation Planned &bull; Public GEO: GSE57252, GSE98958, GSE133574</span>
-          <p>
+        <div class="card project-card featured">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn" onclick="toggleFeatured(this)">⤢ Full Width</button>
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'project')">🗑 Delete</button>
+          </div>
+          <div class="project-media" data-has-image="false">
+            <img src="" alt="Project Visual" onclick="openLightbox(this)" />
+            <div class="media-empty-label">Optional Project Image / Graphical Abstract (Hidden for visitors until uploaded)</div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.project-media'), 1100, 0.84)">📷 Upload Photo</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.project-media'))">✕</button>
+            </div>
+          </div>
+          <h3 data-editable><em>Glycine max</em> (Soybean) Drought &amp; Salinity Cross-Stress Transcriptomics</h3>
+          <span class="meta" data-editable>Phase 1 Completed (In Silico) &bull; Phase 2 &amp; Wet-Lab Validation Planned &bull; Public GEO: GSE57252, GSE98958, GSE133574</span>
+          <p data-editable>
             Two-phase framework designed to resolve direction-concordant cross-stress hub genes in soybean roots
             rather than relying on single-stress significance overlap alone. Shortlisted candidate gene IDs are kept
             confidential prior to experimental validation and publication.
           </p>
           <ul>
-            <li><strong>Phase 1 (Completed):</strong> DESeq2 analysis of GSE57252 (Williams 82 roots, dehydration &amp; NaCl, 0–12 h, 21 samples) identifying 603 Tier A concordant DEGs (409 downregulated, 194 upregulated) and 374 Tier B time-robust DEGs at 12 h.</li>
-            <li><strong>Network &amp; Validation (Completed):</strong> Signed WGCNA (4 shared-response modules, 240 shared hub genes, top-10 shortlist), cross-checked against GSE98958 (drought) and GSE133574 (salt), plus promoter cis-element scanning, TF-correlation, miRNA-target prediction, QTL colocalization, <em>Arabidopsis</em> orthologs, and GO/KEGG enrichment.</li>
-            <li><strong>Next Stage (Planned / Not Yet Simulated):</strong> Experimental validation via RT-qPCR (gene expression) and targeted HPLC (stress metabolite profiling) prior to initiating Phase 2 (druggability filtering, docking, and triplicate 100 ns GROMACS/CHARMM36m Apo/Holo MD simulations with PCA, DCCM, FEL, and MM-GBSA).</li>
+            <li data-editable><strong>Phase 1 (Completed):</strong> DESeq2 analysis of GSE57252 (Williams 82 roots, dehydration &amp; NaCl, 0–12 h, 21 samples) identifying 603 Tier A concordant DEGs (409 downregulated, 194 upregulated) and 374 Tier B time-robust DEGs at 12 h.</li>
+            <li data-editable><strong>Network &amp; Validation (Completed):</strong> Signed WGCNA (4 shared-response modules, 240 shared hub genes, top-10 shortlist), cross-checked against GSE98958 (drought) and GSE133574 (salt), plus promoter cis-element scanning, TF-correlation, miRNA-target prediction, QTL colocalization, <em>Arabidopsis</em> orthologs, and GO/KEGG enrichment.</li>
+            <li data-editable><strong>Next Stage (Planned / Not Yet Simulated):</strong> Experimental validation via RT-qPCR (gene expression) and targeted HPLC (stress metabolite profiling) prior to initiating Phase 2 (druggability filtering, docking, and triplicate 100 ns GROMACS/CHARMM36m Apo/Holo MD simulations with PCA, DCCM, FEL, and MM-GBSA).</li>
           </ul>
+          <div style="margin-top:8px;" class="edit-only">
+            <button type="button" class="mini-btn" onclick="addBulletToCard(this)">+ Add Bullet</button>
+          </div>
           <div class="tags">
-            <span class="tag">DESeq2</span>
-            <span class="tag">WGCNA</span>
-            <span class="tag">GO / KEGG</span>
-            <span class="tag">Cis-Element / TF / miRNA</span>
-            <span class="tag status-planned">RT-qPCR &amp; HPLC Planned</span>
-            <span class="tag status-planned">GROMACS MD Pending</span>
+            <span class="tag"><span data-editable>DESeq2</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>WGCNA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>GO / KEGG</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Cis-Element / TF / miRNA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag status-planned"><span data-editable>RT-qPCR &amp; HPLC Planned</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag status-planned"><span data-editable>GROMACS MD Pending</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Tag</button>
           </div>
         </div>
       </div>
     </section>
 
     <!-- PROTECTED VISUALIZATIONS GALLERY -->
-    <section id="visuals" class="protected-area" oncontextmenu="return false;">
-      <h2>Plots &amp; 3D Visualizations (Preview Only)</h2>
-      <p class="section-note">
+    <section id="visuals" class="protected-area" oncontextmenu="return document.body.classList.contains('edit-mode');">
+      <div class="section-header-row">
+        <h2 data-editable>Plots &amp; 3D Visualizations (Preview Only)</h2>
+        <button type="button" class="mini-btn edit-only" onclick="addNewPlot()">➕ Add Plot Card</button>
+      </div>
+      <p class="section-note" data-editable>
         Images below are low-resolution, watermarked previews only (right-click &amp; drag disabled).
         No raw trajectories, unpublished gene lists, coordinates, or publication-grade figures are hosted publicly.
       </p>
-      <div class="grid">
-        <div class="card">
+      <div class="grid" id="plots-grid">
+        <div class="card plot-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'plot card')">🗑 Delete</button>
+          </div>
           <div class="plot-frame">
             <img src="images/blac_rmsd.png" alt="BlaC MD Stability Plot Preview" draggable="false"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -350,12 +868,18 @@
             </div>
             <div class="watermark">&copy; Usama Naseer | Preview</div>
             <div class="img-shield"></div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickPlotImage(this.closest('.plot-frame'))">📷 Upload Plot</button>
+            </div>
           </div>
-          <h3>BlaC — RMSD / MM-GBSA Preview</h3>
-          <p>Trajectory stability comparison and relative binding free energy summary (WT vs. Mutant).</p>
+          <h3 data-editable>BlaC — RMSD / MM-GBSA Preview</h3>
+          <p data-editable>Trajectory stability comparison and relative binding free energy summary (WT vs. Mutant).</p>
         </div>
 
-        <div class="card">
+        <div class="card plot-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'plot card')">🗑 Delete</button>
+          </div>
           <div class="plot-frame">
             <img src="images/1ir3_md_analysis.png" alt="1IR3 50 ns MD Plot Preview" draggable="false"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -365,12 +889,18 @@
             </div>
             <div class="watermark">&copy; Usama Naseer | Preview</div>
             <div class="img-shield"></div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickPlotImage(this.closest('.plot-frame'))">📷 Upload Plot</button>
+            </div>
           </div>
-          <h3>1IR3 — RMSD, RMSF, R<sub>g</sub> &amp; Distance</h3>
-          <p>50 ns complex dynamics highlighting residue fluctuations and ligand–receptor contact distance.</p>
+          <h3 data-editable>1IR3 — RMSD, RMSF, R<sub>g</sub> &amp; Distance</h3>
+          <p data-editable>50 ns complex dynamics highlighting residue fluctuations and ligand–receptor contact distance.</p>
         </div>
 
-        <div class="card">
+        <div class="card plot-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'plot card')">🗑 Delete</button>
+          </div>
           <div class="plot-frame">
             <img src="images/pymol_3d_preview.png" alt="3D Binding Site Visualization Preview" draggable="false"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -380,12 +910,18 @@
             </div>
             <div class="watermark">&copy; Usama Naseer | Preview</div>
             <div class="img-shield"></div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickPlotImage(this.closest('.plot-frame'))">📷 Upload Plot</button>
+            </div>
           </div>
-          <h3>3D Binding-Site Visualization (PyMOL)</h3>
-          <p>Static snapshot showing hydrogen bonds, hydrophobic contacts, and catalytic pocket orientation.</p>
+          <h3 data-editable>3D Binding-Site Visualization (PyMOL)</h3>
+          <p data-editable>Static snapshot showing hydrogen bonds, hydrophobic contacts, and catalytic pocket orientation.</p>
         </div>
 
-        <div class="card">
+        <div class="card plot-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'plot card')">🗑 Delete</button>
+          </div>
           <div class="plot-frame">
             <img src="images/soybean_deg_wgcna.png" alt="Soybean Cross-Stress Transcriptomics Preview" draggable="false"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" />
@@ -395,24 +931,27 @@
             </div>
             <div class="watermark">&copy; Usama Naseer | Preview</div>
             <div class="img-shield"></div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickPlotImage(this.closest('.plot-frame'))">📷 Upload Plot</button>
+            </div>
           </div>
-          <h3>Soybean Cross-Stress — WGCNA / DEG Preview</h3>
-          <p>Direction-concordant stress-response modules and enrichment overview (gene identifiers redacted).</p>
+          <h3 data-editable>Soybean Cross-Stress — WGCNA / DEG Preview</h3>
+          <p data-editable>Direction-concordant stress-response modules and enrichment overview (gene identifiers redacted).</p>
         </div>
       </div>
     </section>
 
     <!-- PROOF-OF-WORK CODE SNIPPETS -->
     <section id="code">
-      <h2>Workflow &amp; Code Snippets</h2>
-      <p class="section-note">
+      <h2 data-editable>Workflow &amp; Code Snippets</h2>
+      <p class="section-note" data-editable>
         Sanitized, reusable excerpts demonstrating hands-on simulation setup, post-processing, transcriptomic filtering,
         and plotting workflows (with no confidential coordinates, ligand names, or unpublished gene IDs).
       </p>
 
       <details class="code-card">
         <summary>1. OpenMM Auto-Resume MD Stride (CUDA Mixed Precision)</summary>
-<pre><code># Build system from Amber topology and resume safely in 10 ns strides
+<pre><code data-editable># Build system from Amber topology and resume safely in 10 ns strides
 prmtop = AmberPrmtopFile(PRMTOP_FILE)
 system = prmtop.createSystem(
     nonbondedMethod=app.PME,
@@ -443,7 +982,7 @@ simulation.saveState(drive_rst)</code></pre>
 
       <details class="code-card">
         <summary>2. AmberTools Trajectory Analysis (RMSD, RMSF, R<sub>g</sub>, Distance &amp; MM-GBSA)</summary>
-<pre><code># cpptraj post-processing template
+<pre><code data-editable># cpptraj post-processing template
 parm SYS_gaff2.prmtop
 trajin prod_combined.dcd
 autoimage
@@ -464,7 +1003,7 @@ run
 
       <details class="code-card">
         <summary>3. R (DESeq2) Direction-Concordant Cross-Stress Filtering Template</summary>
-<pre><code>library(DESeq2)
+<pre><code data-editable>library(DESeq2)
 
 # Run DESeq2 across drought and salinity contrasts vs. control
 dds &lt;- DESeqDataSetFromMatrix(countData = counts_mat, colData = meta, design = ~ condition)
@@ -486,7 +1025,7 @@ shared_down &lt;- rownames(res_drought)[
 
       <details class="code-card">
         <summary>4. R (ggplot2) Publication-Ready Figure Template</summary>
-<pre><code>library(ggplot2)
+<pre><code data-editable>library(ggplot2)
 
 ggplot(df, aes(x = Time_ns, y = RMSD_A, color = System)) +
   geom_line(linewidth = 0.7, alpha = 0.9) +
@@ -501,95 +1040,559 @@ ggplot(df, aes(x = Time_ns, y = RMSD_A, color = System)) +
       </details>
 
       <div class="btn-group" style="margin-top: 16px;">
-        <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline">Browse GitHub Repositories &rarr;</a>
+        <a href="https://github.com/UsamaNaseer-Bioinfo" target="_blank" class="btn btn-outline" data-editable-link>Browse GitHub Repositories &rarr;</a>
       </div>
     </section>
 
     <!-- SKILLS -->
     <section id="skills">
-      <h2>Technical Skills</h2>
-      <div class="grid">
-        <div class="card">
-          <h3>Computational &amp; Structural Biology</h3>
+      <div class="section-header-row">
+        <h2 data-editable>Technical Skills</h2>
+        <button type="button" class="mini-btn edit-only" onclick="addSkillCategory()">➕ Add Skill Category</button>
+      </div>
+      <div class="grid" id="skills-grid">
+        <div class="card skill-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'skill category')">🗑 Delete</button>
+          </div>
+          <h3 data-editable>Computational &amp; Structural Biology</h3>
           <div class="tags">
-            <span class="tag">OpenMM</span>
-            <span class="tag">AmberTools / cpptraj</span>
-            <span class="tag">MM-GBSA</span>
-            <span class="tag">PyRx (AutoDock Vina)</span>
-            <span class="tag">GROMACS</span>
-            <span class="tag">PyMOL</span>
-            <span class="tag">BIOVIA Discovery Studio</span>
-            <span class="tag">SWISS-MODEL</span>
-            <span class="tag">AlphaFold</span>
-            <span class="tag">SwissADME</span>
-            <span class="tag">ProTox-II / 3.0</span>
+            <span class="tag"><span data-editable>OpenMM</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>AmberTools / cpptraj</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>MM-GBSA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>PyRx (AutoDock Vina)</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>GROMACS</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>PyMOL</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>BIOVIA Discovery Studio</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>SWISS-MODEL</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>AlphaFold</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>SwissADME</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>ProTox-II / 3.0</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Add Skill</button>
           </div>
         </div>
 
-        <div class="card">
-          <h3>Transcriptomics &amp; Workflow Tools</h3>
+        <div class="card skill-card">
+          <div class="card-tools edit-only-block">
+            <button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, 'skill category')">🗑 Delete</button>
+          </div>
+          <h3 data-editable>Transcriptomics &amp; Workflow Tools</h3>
           <div class="tags">
-            <span class="tag">R / RStudio</span>
-            <span class="tag">DESeq2</span>
-            <span class="tag">WGCNA</span>
-            <span class="tag">GO / KEGG Enrichment</span>
-            <span class="tag">Cis-Element &amp; TF/miRNA Analysis</span>
-            <span class="tag">ggplot2</span>
-            <span class="tag">MDAnalysis</span>
-            <span class="tag">ParmEd / RDKit</span>
-            <span class="tag">Google Colab (GPU Checkpointing)</span>
-            <span class="tag">GitHub Pages</span>
+            <span class="tag"><span data-editable>R / RStudio</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>DESeq2</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>WGCNA</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>GO / KEGG Enrichment</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Cis-Element &amp; TF/miRNA Analysis</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>ggplot2</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>MDAnalysis</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>ParmEd / RDKit</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>Google Colab (GPU Checkpointing)</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <span class="tag"><span data-editable>GitHub Pages</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>
+            <button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Add Skill</button>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CERTIFICATES & CREDENTIALS -->
+    <!-- CERTIFICATES & CREDENTIALS WITH PICTURES -->
     <section id="certificates">
-      <h2>Certificates &amp; Experience</h2>
-      <div class="cert-list">
-        <div class="cert-item">
-          <div>
-            <strong>Research Internship — Plant Genetic Resources Institute (PARC–NARC)</strong><br />
-            <span style="color:var(--muted); font-size:0.88rem;">Islamabad, Pakistan &bull; September 2026</span>
+      <div class="section-header-row">
+        <h2 data-editable>Certificates &amp; Experience</h2>
+        <button type="button" class="mini-btn edit-only" onclick="addNewCertificate()">➕ Add Certificate</button>
+      </div>
+      <div class="cert-grid" id="certificates-grid">
+        <div class="cert-card">
+          <div class="cert-thumb" data-has-image="false">
+            <img src="" alt="PARC–NARC Research Internship Certificate" onclick="openLightbox(this)" />
+            <div class="cert-placeholder">
+              <span>📜</span>
+              Certificate Picture Preview
+            </div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.cert-thumb'), 1100, 0.84)">📷 Upload Picture</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.cert-thumb'))">✕</button>
+            </div>
           </div>
-          <a href="PASTE_NARC_CERT_LINK_HERE" target="_blank">View Credential &rarr;</a>
+          <div class="cert-body">
+            <strong data-editable>Research Internship — Plant Genetic Resources Institute (PARC–NARC)</strong>
+            <div class="cert-issuer" data-editable>Islamabad, Pakistan &bull; September 2026</div>
+            <div class="cert-footer">
+              <span class="link-wrap">
+                <a href="PASTE_NARC_CERT_LINK_HERE" target="_blank" data-editable-link>View Credential &rarr;</a>
+                <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+              </span>
+              <button type="button" class="mini-btn mini-btn-danger edit-only" onclick="deleteCard(this, 'certificate')">🗑</button>
+            </div>
+          </div>
         </div>
 
-        <div class="cert-item">
-          <div>
-            <strong>Plant Bioinformatics</strong><br />
-            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+        <div class="cert-card">
+          <div class="cert-thumb" data-has-image="false">
+            <img src="" alt="Plant Bioinformatics Certificate" onclick="openLightbox(this)" />
+            <div class="cert-placeholder">
+              <span>📜</span>
+              Certificate Picture Preview
+            </div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.cert-thumb'), 1100, 0.84)">📷 Upload Picture</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.cert-thumb'))">✕</button>
+            </div>
           </div>
-          <a href="PASTE_COURSERA_LINK_1" target="_blank">Verify Certificate &rarr;</a>
+          <div class="cert-body">
+            <strong data-editable>Plant Bioinformatics</strong>
+            <div class="cert-issuer" data-editable>Coursera</div>
+            <div class="cert-footer">
+              <span class="link-wrap">
+                <a href="PASTE_COURSERA_LINK_1" target="_blank" data-editable-link>Verify Certificate &rarr;</a>
+                <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+              </span>
+              <button type="button" class="mini-btn mini-btn-danger edit-only" onclick="deleteCard(this, 'certificate')">🗑</button>
+            </div>
+          </div>
         </div>
 
-        <div class="cert-item">
-          <div>
-            <strong>Introduction to Systems Biology</strong><br />
-            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+        <div class="cert-card">
+          <div class="cert-thumb" data-has-image="false">
+            <img src="" alt="Introduction to Systems Biology Certificate" onclick="openLightbox(this)" />
+            <div class="cert-placeholder">
+              <span>📜</span>
+              Certificate Picture Preview
+            </div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.cert-thumb'), 1100, 0.84)">📷 Upload Picture</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.cert-thumb'))">✕</button>
+            </div>
           </div>
-          <a href="PASTE_COURSERA_LINK_2" target="_blank">Verify Certificate &rarr;</a>
+          <div class="cert-body">
+            <strong data-editable>Introduction to Systems Biology</strong>
+            <div class="cert-issuer" data-editable>Coursera</div>
+            <div class="cert-footer">
+              <span class="link-wrap">
+                <a href="PASTE_COURSERA_LINK_2" target="_blank" data-editable-link>Verify Certificate &rarr;</a>
+                <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+              </span>
+              <button type="button" class="mini-btn mini-btn-danger edit-only" onclick="deleteCard(this, 'certificate')">🗑</button>
+            </div>
+          </div>
         </div>
 
-        <div class="cert-item">
-          <div>
-            <strong>Big Data, Genes, and Medicine</strong><br />
-            <span style="color:var(--muted); font-size:0.88rem;">Coursera</span>
+        <div class="cert-card">
+          <div class="cert-thumb" data-has-image="false">
+            <img src="" alt="Big Data, Genes, and Medicine Certificate" onclick="openLightbox(this)" />
+            <div class="cert-placeholder">
+              <span>📜</span>
+              Certificate Picture Preview
+            </div>
+            <div class="media-edit-bar edit-only">
+              <button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest('.cert-thumb'), 1100, 0.84)">📷 Upload Picture</button>
+              <button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest('.cert-thumb'))">✕</button>
+            </div>
           </div>
-          <a href="PASTE_COURSERA_LINK_3" target="_blank">Verify Certificate &rarr;</a>
+          <div class="cert-body">
+            <strong data-editable>Big Data, Genes, and Medicine</strong>
+            <div class="cert-issuer" data-editable>Coursera</div>
+            <div class="cert-footer">
+              <span class="link-wrap">
+                <a href="PASTE_COURSERA_LINK_3" target="_blank" data-editable-link>Verify Certificate &rarr;</a>
+                <button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>
+              </span>
+              <button type="button" class="mini-btn mini-btn-danger edit-only" onclick="deleteCard(this, 'certificate')">🗑</button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <footer>
-      <p>&copy; 2026 Muhammad Usama Naseer &bull; National Skills University, Islamabad</p>
+      <p data-editable>&copy; 2026 Muhammad Usama Naseer &bull; National Skills University, Islamabad</p>
+      <button type="button" class="owner-toggle" id="btn-enter-edit">✏️ Owner Edit Mode</button>
     </footer>
   </div>
 
   <script>
-    document.querySelectorAll('.protected-area img').forEach(function (img) {
-      img.addEventListener('dragstart', function (e) { e.preventDefault(); });
+    let pendingImageCallback = null;
+    let hasUnsavedChanges = false;
+    const filePicker = document.getElementById('global-image-picker');
+
+    // Protect gallery images from dragging when NOT in Edit Mode
+    document.addEventListener('dragstart', function (e) {
+      if (!document.body.classList.contains('edit-mode') && e.target.closest('.protected-area')) {
+        e.preventDefault();
+      }
+    });
+
+    // Prevent accidental navigation on editable links while in Edit Mode
+    document.addEventListener('click', function (e) {
+      if (!document.body.classList.contains('edit-mode')) return;
+      const link = e.target.closest('a[data-editable-link]');
+      if (link) {
+        e.preventDefault();
+        editLinkElement(link);
+      }
+    });
+
+    function setEditMode(enabled) {
+      document.body.classList.toggle('edit-mode', enabled);
+      document.querySelectorAll('[data-editable]').forEach(function (el) {
+        if (enabled) {
+          el.setAttribute('contenteditable', 'true');
+          el.setAttribute('spellcheck', 'true');
+        } else {
+          el.removeAttribute('contenteditable');
+          el.removeAttribute('spellcheck');
+        }
+      });
+    }
+
+    document.getElementById('btn-enter-edit').addEventListener('click', function () {
+      setEditMode(true);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    document.getElementById('btn-exit-edit').addEventListener('click', function () {
+      setEditMode(false);
+    });
+
+    // Keyboard shortcut: Ctrl + Shift + E
+    document.addEventListener('keydown', function (e) {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'e') {
+        e.preventDefault();
+        setEditMode(!document.body.classList.contains('edit-mode'));
+      }
+    });
+
+    // Auto-open edit mode if URL ends with ?edit=1
+    if (new URLSearchParams(window.location.search).get('edit') === '1') {
+      setEditMode(true);
+    }
+
+    document.addEventListener('input', function () {
+      if (document.body.classList.contains('edit-mode')) {
+        hasUnsavedChanges = true;
+      }
+    });
+
+    window.addEventListener('beforeunload', function (e) {
+      if (hasUnsavedChanges && document.body.classList.contains('edit-mode')) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
+    // Image Resize & Compress to Base64 so single index.html stays fast & self-contained
+    function compressImageFile(file, maxDim, quality, callback) {
+      const reader = new FileReader();
+      reader.onload = function (ev) {
+        const img = new Image();
+        img.onload = function () {
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w >= h) {
+              h = Math.round(h * (maxDim / w));
+              w = maxDim;
+            } else {
+              w = Math.round(w * (maxDim / h));
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, w, h);
+          ctx.drawImage(img, 0, 0, w, h);
+          const dataUrl = canvas.toDataURL('image/jpeg', quality);
+          callback(dataUrl);
+        };
+        img.src = ev.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    filePicker.addEventListener('change', function () {
+      if (!this.files || !this.files[0] || !pendingImageCallback) return;
+      const file = this.files[0];
+      const cb = pendingImageCallback;
+      pendingImageCallback = null;
+      this.value = '';
+      cb(file);
+    });
+
+    function pickImageForTarget(boxId, imgId, maxDim, quality) {
+      pendingImageCallback = function (file) {
+        compressImageFile(file, maxDim, quality, function (dataUrl) {
+          document.getElementById(imgId).src = dataUrl;
+          document.getElementById(boxId).setAttribute('data-has-image', 'true');
+          hasUnsavedChanges = true;
+        });
+      };
+      filePicker.click();
+    }
+
+    function pickImageForContainer(container, maxDim, quality) {
+      pendingImageCallback = function (file) {
+        compressImageFile(file, maxDim, quality, function (dataUrl) {
+          const img = container.querySelector('img');
+          img.src = dataUrl;
+          container.setAttribute('data-has-image', 'true');
+          hasUnsavedChanges = true;
+        });
+      };
+      filePicker.click();
+    }
+
+    function clearImageForContainer(container) {
+      const img = container.querySelector('img');
+      img.setAttribute('src', '');
+      container.setAttribute('data-has-image', 'false');
+      hasUnsavedChanges = true;
+    }
+
+    function pickPlotImage(plotFrame) {
+      pendingImageCallback = function (file) {
+        compressImageFile(file, 1200, 0.88, function (dataUrl) {
+          const img = plotFrame.querySelector('img');
+          const placeholder = plotFrame.querySelector('.plot-placeholder');
+          img.src = dataUrl;
+          img.style.display = 'block';
+          if (placeholder) placeholder.style.display = 'none';
+          hasUnsavedChanges = true;
+        });
+      };
+      filePicker.click();
+    }
+
+    // Link Editing
+    function editAdjacentLink(btn) {
+      const link = btn.parentElement.querySelector('a');
+      if (link) editLinkElement(link);
+    }
+
+    function editLinkElement(link) {
+      const currentText = link.textContent.trim();
+      const currentHref = link.getAttribute('href') || '';
+      const newHref = prompt('Enter URL / Link (e.g., https://...):', currentHref);
+      if (newHref !== null) {
+        link.setAttribute('href', newHref.trim() || '#');
+        hasUnsavedChanges = true;
+      }
+      const newText = prompt('Button / Link Text:', currentText);
+      if (newText !== null && newText.trim() !== '') {
+        link.textContent = newText.trim();
+        hasUnsavedChanges = true;
+      }
+    }
+
+    // Add / Remove Tags & Skills
+    function removeTag(btn) {
+      btn.closest('.tag').remove();
+      hasUnsavedChanges = true;
+    }
+
+    function addTagToContainer(container) {
+      const label = prompt('Enter new skill / tag name:');
+      if (!label || !label.trim()) return;
+      const span = document.createElement('span');
+      span.className = 'tag';
+      const inner = document.createElement('span');
+      inner.setAttribute('data-editable', '');
+      inner.setAttribute('contenteditable', 'true');
+      inner.textContent = label.trim();
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'tag-del edit-only';
+      del.textContent = '×';
+      del.setAttribute('onclick', 'removeTag(this)');
+      span.appendChild(inner);
+      span.appendChild(del);
+      const addBtn = container.querySelector('.mini-btn');
+      container.insertBefore(span, addBtn);
+      hasUnsavedChanges = true;
+    }
+
+    function addBulletToCard(btn) {
+      const ul = btn.closest('.card').querySelector('ul');
+      if (!ul) return;
+      const li = document.createElement('li');
+      li.setAttribute('data-editable', '');
+      li.setAttribute('contenteditable', 'true');
+      li.textContent = 'New key point — click to edit';
+      ul.appendChild(li);
+      li.focus();
+      hasUnsavedChanges = true;
+    }
+
+    function toggleFeatured(btn) {
+      btn.closest('.card').classList.toggle('featured');
+      hasUnsavedChanges = true;
+    }
+
+    function deleteCard(btn, label) {
+      if (!confirm('Remove this ' + label + '?')) return;
+      const card = btn.closest('.card, .cert-card');
+      if (card) card.remove();
+      hasUnsavedChanges = true;
+    }
+
+    // Add New Project
+    function addNewProject() {
+      const grid = document.getElementById('projects-grid');
+      const card = document.createElement('div');
+      card.className = 'card project-card';
+      card.innerHTML =
+        '<div class="card-tools edit-only-block">' +
+          '<button type="button" class="mini-btn" onclick="toggleFeatured(this)">⤢ Full Width</button>' +
+          '<button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, \'project\')">🗑 Delete</button>' +
+        '</div>' +
+        '<div class="project-media" data-has-image="false">' +
+          '<img src="" alt="Project Visual" onclick="openLightbox(this)" />' +
+          '<div class="media-empty-label">Optional Project Image / Graphical Abstract (Hidden for visitors until uploaded)</div>' +
+          '<div class="media-edit-bar edit-only">' +
+            '<button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest(\'.project-media\'), 1100, 0.84)">📷 Upload Photo</button>' +
+            '<button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest(\'.project-media\'))">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<h3 data-editable>New Research Project Title</h3>' +
+        '<span class="meta" data-editable>Status &bull; Target / Tools &bull; Year</span>' +
+        '<p data-editable>Brief summary of your computational or wet-lab project objectives and outcomes.</p>' +
+        '<ul>' +
+          '<li data-editable>Key methodology or workflow highlight</li>' +
+          '<li data-editable>Main analytical result or finding</li>' +
+        '</ul>' +
+        '<div style="margin-top:8px;" class="edit-only">' +
+          '<button type="button" class="mini-btn" onclick="addBulletToCard(this)">+ Add Bullet</button>' +
+        '</div>' +
+        '<div class="tags">' +
+          '<span class="tag"><span data-editable>Bioinformatics</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>' +
+          '<button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Tag</button>' +
+        '</div>';
+      grid.appendChild(card);
+      setEditMode(true);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      hasUnsavedChanges = true;
+    }
+
+    // Add New Plot Card
+    function addNewPlot() {
+      const grid = document.getElementById('plots-grid');
+      const card = document.createElement('div');
+      card.className = 'card plot-card';
+      card.innerHTML =
+        '<div class="card-tools edit-only-block">' +
+          '<button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, \'plot card\')">🗑 Delete</button>' +
+        '</div>' +
+        '<div class="plot-frame">' +
+          '<img src="" alt="Plot Preview" draggable="false" style="display:none;" />' +
+          '<div class="plot-placeholder" style="display:flex;">Click 📷 Upload Plot below to add your figure preview</div>' +
+          '<div class="watermark">&copy; Usama Naseer | Preview</div>' +
+          '<div class="img-shield"></div>' +
+          '<div class="media-edit-bar edit-only">' +
+            '<button type="button" class="mini-btn" onclick="pickPlotImage(this.closest(\'.plot-frame\'))">📷 Upload Plot</button>' +
+          '</div>' +
+        '</div>' +
+        '<h3 data-editable>New Plot / 3D Figure Title</h3>' +
+        '<p data-editable>Short description of the plot or structural visualization.</p>';
+      grid.appendChild(card);
+      setEditMode(true);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      hasUnsavedChanges = true;
+    }
+
+    // Add New Skill Category
+    function addSkillCategory() {
+      const grid = document.getElementById('skills-grid');
+      const card = document.createElement('div');
+      card.className = 'card skill-card';
+      card.innerHTML =
+        '<div class="card-tools edit-only-block">' +
+          '<button type="button" class="mini-btn mini-btn-danger" onclick="deleteCard(this, \'skill category\')">🗑 Delete</button>' +
+        '</div>' +
+        '<h3 data-editable>New Skill Category (e.g., Wet-Lab Biotechnology)</h3>' +
+        '<div class="tags">' +
+          '<span class="tag"><span data-editable>PCR</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>' +
+          '<span class="tag"><span data-editable>DNA Extraction</span><button type="button" class="tag-del edit-only" onclick="removeTag(this)">×</button></span>' +
+          '<button type="button" class="mini-btn edit-only" onclick="addTagToContainer(this.parentElement)">+ Add Skill</button>' +
+        '</div>';
+      grid.appendChild(card);
+      setEditMode(true);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      hasUnsavedChanges = true;
+    }
+
+    // Add New Certificate
+    function addNewCertificate() {
+      const grid = document.getElementById('certificates-grid');
+      const card = document.createElement('div');
+      card.className = 'cert-card';
+      card.innerHTML =
+        '<div class="cert-thumb" data-has-image="false">' +
+          '<img src="" alt="Certificate Preview" onclick="openLightbox(this)" />' +
+          '<div class="cert-placeholder"><span>📜</span>Certificate Picture Preview</div>' +
+          '<div class="media-edit-bar edit-only">' +
+            '<button type="button" class="mini-btn" onclick="pickImageForContainer(this.closest(\'.cert-thumb\'), 1100, 0.84)">📷 Upload Picture</button>' +
+            '<button type="button" class="mini-btn mini-btn-danger" onclick="clearImageForContainer(this.closest(\'.cert-thumb\'))">✕</button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="cert-body">' +
+          '<strong data-editable>New Certificate / Workshop Title</strong>' +
+          '<div class="cert-issuer" data-editable>Issuing Organization &bull; Month Year</div>' +
+          '<div class="cert-footer">' +
+            '<span class="link-wrap">' +
+              '<a href="#" target="_blank" data-editable-link>Verify Certificate &rarr;</a>' +
+              '<button type="button" class="mini-btn edit-only" onclick="editAdjacentLink(this)" title="Edit URL">🔗</button>' +
+            '</span>' +
+            '<button type="button" class="mini-btn mini-btn-danger edit-only" onclick="deleteCard(this, \'certificate\')">🗑</button>' +
+          '</div>' +
+        '</div>';
+      grid.appendChild(card);
+      setEditMode(true);
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      hasUnsavedChanges = true;
+    }
+
+    // Lightbox Preview
+    function openLightbox(imgEl) {
+      if (document.body.classList.contains('edit-mode')) return;
+      if (!imgEl.getAttribute('src')) return;
+      document.getElementById('lightbox-img').src = imgEl.src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function closeLightbox(e) {
+      if (e && e.target.id === 'lightbox-img') return;
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // Export Clean Self-Contained index.html
+    document.getElementById('btn-download-html').addEventListener('click', function () {
+      const clone = document.documentElement.cloneNode(true);
+      const cloneBody = clone.querySelector('body');
+      cloneBody.classList.remove('edit-mode');
+
+      clone.querySelectorAll('[contenteditable]').forEach(function (el) {
+        el.removeAttribute('contenteditable');
+        el.removeAttribute('spellcheck');
+      });
+
+      const cloneLightbox = clone.querySelector('#lightbox');
+      if (cloneLightbox) cloneLightbox.classList.remove('open');
+
+      const clonePicker = clone.querySelector('#global-image-picker');
+      if (clonePicker) clonePicker.value = '';
+
+      const htmlOut = '<!DOCTYPE html>\n' + clone.outerHTML;
+      const blob = new Blob([htmlOut], { type: 'text/html;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'index.html';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      hasUnsavedChanges = false;
     });
   </script>
 </body>
