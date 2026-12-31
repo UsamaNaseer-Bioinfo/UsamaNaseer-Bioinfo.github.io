@@ -798,3 +798,8 @@ details.code-card{border-radius:8px}details.code-card summary{min-height:62px;pa
 .project-subgallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .project-subgallery .subfig-card.wide-tall { grid-column: auto; }
 .project-subgallery .subfig-card.wide-tall .subfig-frame { aspect-ratio: 16 / 10; height: auto; max-height: none; padding: 0; }
+
+/* Keep text-only credentials compact beside certificate previews. */
+.cert-card { align-self: start; }
+
+@media (min-width: 1000px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
