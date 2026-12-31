@@ -794,3 +794,7 @@ details.code-card{border-radius:8px}details.code-card summary{min-height:62px;pa
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 
 .figure-status{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:#f3f6f7;color:#425763;font-size:.9rem;z-index:1}body.edit-mode .figure-status{pointer-events:none}
+/* Supporting figures stay compact even when a gallery has only one item. */
+.project-subgallery { grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
+.project-subgallery .subfig-card.wide-tall { grid-column: auto; }
+.project-subgallery .subfig-card.wide-tall .subfig-frame { aspect-ratio: 16 / 10; height: auto; max-height: none; padding: 0; }
