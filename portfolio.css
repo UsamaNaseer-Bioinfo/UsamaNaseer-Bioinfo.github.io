@@ -803,3 +803,7 @@ details.code-card{border-radius:8px}details.code-card summary{min-height:62px;pa
 .cert-card { align-self: start; }
 
 @media (min-width: 1000px) { .cert-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Profile portrait sizing */
+.profile-box { width: 148px; height: 148px; }
+@media (max-width: 680px) { .profile-box { width: 112px; height: 112px; } }
